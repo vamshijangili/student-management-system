@@ -1,12 +1,19 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, ViewChild } from '@angular/core';
+import { StudentForm } from './components/student-form/student-form';
+import { StudentList } from './components/student-list/student-list';
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.css',
+  standalone: true,
+  imports: [StudentForm, StudentList],
   templateUrl: './app.html',
+  styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('student-management-ui');
+  @ViewChild(StudentList)
+  studentList!: StudentList;
+
+  onStudentSaved(): void {
+    this.studentList.loadStudents();
+  }
 }

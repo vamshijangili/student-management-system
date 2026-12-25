@@ -1,0 +1,32 @@
+.app-container {
+  min-height: 100vh;
+  background-color: #f4f7fb;
+  font-family: Arial, sans-serif;
+}
+
+.app-header {
+  background-color: #17365d;
+  color: white;
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 30px;
+}
+
+.app-header p {
+  margin-top: 10px;
+  color: #dce6f5;
+}
+
+main {
+  padding: 20px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+}
