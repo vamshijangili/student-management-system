@@ -1,3 +1,7 @@
+/* ========================================
+   STUDENT FORM CONTAINER
+======================================== */
+
 .form-container {
   max-width: 500px;
   margin: 30px auto;
@@ -6,12 +10,24 @@
   background-color: #f8faff;
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
   font-family: Arial, sans-serif;
+  box-sizing: border-box;
 }
+
+/* ========================================
+   FORM HEADING
+======================================== */
 
 h2 {
   color: #17365d;
+  margin-top: 0;
   margin-bottom: 20px;
+  font-size: 24px;
+  text-align: center;
 }
+
+/* ========================================
+   FORM FIELDS
+======================================== */
 
 .form-group {
   margin-bottom: 18px;
@@ -21,7 +37,13 @@ label {
   display: block;
   margin-bottom: 6px;
   font-weight: bold;
+  color: #333;
+  font-size: 14px;
 }
+
+/* ========================================
+   INPUT STYLING
+======================================== */
 
 input {
   width: 100%;
@@ -29,24 +51,58 @@ input {
   border: 1px solid #ccc;
   border-radius: 6px;
   box-sizing: border-box;
+  font-size: 14px;
+  background-color: #fff;
+  transition: border-color 0.2s ease;
 }
 
 input:focus {
   outline: 2px solid #4472c4;
+  outline-offset: 1px;
+  border-color: #4472c4;
+}
+
+input.ng-invalid.ng-touched {
+  border-color: #b42318;
+}
+
+input.ng-valid.ng-touched {
+  border-color: #176b35;
+}
+
+/* ========================================
+   FORM BUTTONS
+======================================== */
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
 }
 
 button {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   padding: 12px;
   background-color: #4472c4;
   color: white;
   border: none;
   border-radius: 6px;
   cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
 }
+
+/* Register / Update button */
 
 button:hover:not(:disabled) {
   background-color: #305a9b;
+}
+
+button:focus-visible {
+  outline: 3px solid #17365d;
+  outline-offset: 3px;
 }
 
 button:disabled {
@@ -54,13 +110,78 @@ button:disabled {
   cursor: not-allowed;
 }
 
+/* ========================================
+   CANCEL EDIT BUTTON
+======================================== */
+
+.cancel-button {
+  background-color: #6b7280;
+  color: white;
+}
+
+.cancel-button:hover:not(:disabled) {
+  background-color: #4b5563;
+}
+
+/* ========================================
+   SUCCESS MESSAGE
+======================================== */
+
 .success-message {
   color: #176b35;
+  background-color: #e8f7ed;
+  border: 1px solid #a7dfb8;
+  border-radius: 6px;
+  padding: 10px;
   margin-bottom: 15px;
+  font-size: 14px;
 }
+
+/* ========================================
+   ERROR MESSAGE
+======================================== */
 
 .error-message {
   color: #b42318;
   margin-top: 5px;
   display: block;
+  font-size: 13px;
+}
+
+/* Main form error notification */
+
+p.error-message {
+  background-color: #fff0f0;
+  border: 1px solid #f2b8b5;
+  border-radius: 6px;
+  padding: 10px;
+  margin-bottom: 15px;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 600px) {
+  .form-container {
+    margin: 15px;
+    padding: 20px;
+  }
+
+  h2 {
+    font-size: 21px;
+  }
+
+  input {
+    font-size: 16px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  button {
+    width: 100%;
+  }
 }

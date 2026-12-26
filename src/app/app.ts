@@ -1,19 +1,15 @@
-import { Component, ViewChild } from '@angular/core';
-import { StudentForm } from './components/student-form/student-form';
-import { StudentList } from './components/student-list/student-list';
+import { Component } from '@angular/core';
+import {
+  RouterLink,
+  RouterLinkActive,
+  RouterOutlet
+} from '@angular/router';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [StudentForm, StudentList],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class App {
-  @ViewChild(StudentList)
-  studentList!: StudentList;
-
-  onStudentSaved(): void {
-    this.studentList.loadStudents();
-  }
-}
+export class App {}

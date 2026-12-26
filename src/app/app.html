@@ -1,19 +1,32 @@
 <div class="app-container">
+
   <header class="app-header">
     <h1>Student Management System</h1>
     <p>Manage student records easily</p>
+
+    <nav class="navigation" aria-label="Main navigation">
+      <a
+        routerLink="/dashboard"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page">
+        Dashboard
+      </a>
+
+      <a
+        routerLink="/students"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page">
+        Student Management
+      </a>
+    </nav>
   </header>
 
   <main>
-    <app-student-form
-      (studentSaved)="onStudentSaved()">
-    </app-student-form>
-
-    <app-student-list>
-    </app-student-list>
+    <router-outlet></router-outlet>
   </main>
 
   <footer>
     <p>Student Management System | Angular Project</p>
   </footer>
+
 </div>

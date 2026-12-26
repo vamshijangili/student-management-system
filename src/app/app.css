@@ -1,5 +1,7 @@
 .app-container {
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   background-color: #f4f7fb;
   font-family: Arial, sans-serif;
 }
@@ -8,25 +10,62 @@
   background-color: #17365d;
   color: white;
   text-align: center;
-  padding: 30px 20px;
+  padding: 28px 16px;
 }
 
 .app-header h1 {
   margin: 0;
-  font-size: 30px;
+  font-size: 28px;
 }
 
 .app-header p {
-  margin-top: 10px;
   color: #dce6f5;
 }
 
+.navigation {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.navigation a {
+  padding: 11px 20px;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  border: 1px solid #a9c1e5;
+}
+
+.navigation a:hover,
+.navigation a.active {
+  background-color: #4472c4;
+}
+
+.navigation a:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+
 main {
-  padding: 20px;
+  flex: 1;
+  padding: 12px;
 }
 
 footer {
   text-align: center;
   padding: 20px;
   color: #666;
+}
+
+@media (max-width: 480px) {
+  .app-header h1 {
+    font-size: 23px;
+  }
+
+  .navigation a {
+    width: 100%;
+    box-sizing: border-box;
+  }
 }

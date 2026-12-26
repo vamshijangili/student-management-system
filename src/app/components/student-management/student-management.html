@@ -1,0 +1,14 @@
+<section class="management-page">
+  <h2>Student Management</h2>
+  <p>Register, search, update and delete student records.</p>
+
+  <app-student-form
+    [selectedStudent]="selectedStudent"
+    (studentSaved)="onStudentSaved()"
+    (editCancelled)="onEditCancelled()">
+  </app-student-form>
+
+  <app-student-list
+    (studentSelected)="onStudentSelected($event)">
+  </app-student-list>
+</section>

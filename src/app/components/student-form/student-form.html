@@ -1,13 +1,17 @@
 <div class="form-container">
 
-  <h2>Register Student</h2>
+  <h2>
+    {{ editingId !== null ? 'Edit Student' : 'Register Student' }}
+  </h2>
 
+  <!-- Success Message -->
   @if (successMessage) {
     <p class="success-message" role="status">
       {{ successMessage }}
     </p>
   }
 
+  <!-- Error Message -->
   @if (errorMessage) {
     <p class="error-message" role="alert">
       {{ errorMessage }}
@@ -16,8 +20,10 @@
 
   <form #studentForm="ngForm" (ngSubmit)="saveStudent()">
 
+    <!-- Full Name -->
     <div class="form-group">
       <label for="fullName">Full Name</label>
+
       <input
         id="fullName"
         type="text"
@@ -35,8 +41,10 @@
       }
     </div>
 
+    <!-- Email -->
     <div class="form-group">
       <label for="email">Email</label>
+
       <input
         id="email"
         type="email"
@@ -54,8 +62,10 @@
       }
     </div>
 
+    <!-- Course -->
     <div class="form-group">
       <label for="course">Course</label>
+
       <input
         id="course"
         type="text"
@@ -72,8 +82,10 @@
       }
     </div>
 
+    <!-- Age -->
     <div class="form-group">
       <label for="age">Age</label>
+
       <input
         id="age"
         type="number"
@@ -92,9 +104,31 @@
       }
     </div>
 
-    <button type="submit" [disabled]="studentForm.invalid">
-      Register Student
-    </button>
+    <!-- Form Buttons -->
+    <div class="form-actions">
+
+      <!-- Register / Update -->
+      <button
+        type="submit"
+        [disabled]="studentForm.invalid">
+
+        {{ editingId !== null ? 'Update Student' : 'Register Student' }}
+
+      </button>
+
+      <!-- Cancel Edit -->
+      @if (editingId !== null) {
+        <button
+          type="button"
+          class="cancel-button"
+          (click)="cancelEdit()">
+
+          Cancel Edit
+
+        </button>
+      }
+
+    </div>
 
   </form>
 

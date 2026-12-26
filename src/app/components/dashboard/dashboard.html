@@ -1,1 +1,62 @@
-<p>dashboard works!</p>
+<section class="dashboard-container">
+
+  <h2>Student Dashboard</h2>
+
+  <p class="dashboard-description">
+    Overview of registered students and courses
+  </p>
+
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <h3>Total Students</h3>
+      <p class="stat-number">{{ totalStudents }}</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>Total Courses</h3>
+      <p class="stat-number">{{ totalCourses }}</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>Average Age</h3>
+      <p class="stat-number">{{ averageAge }}</p>
+    </div>
+
+  </div>
+
+  <div class="course-section">
+
+    <h3>Students by Course</h3>
+
+    @if (courseSummary.length > 0) {
+
+      <div class="course-list">
+
+        @for (item of courseSummary; track item.course) {
+
+          <div class="course-item">
+
+            <span>{{ item.course }}</span>
+
+            <span class="course-count">
+              {{ item.count }} Students
+            </span>
+
+          </div>
+
+        }
+
+      </div>
+
+    } @else {
+
+      <p class="empty-message">
+        No students registered yet.
+      </p>
+
+    }
+
+  </div>
+
+</section>
