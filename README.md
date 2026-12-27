@@ -1,59 +1,282 @@
-# StudentManagementUi
+# Student Management System
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.2.
+## Assignment 3: Full Stack Web Application
 
-## Development server
+### Developed By
+Vamshi
 
-To start a local development server, run:
+## 1. Project Overview
 
-```bash
-ng serve
-```
+The Student Management System is a full-stack web application developed using Angular, Spring Boot, and PostgreSQL.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+The application allows users to register, view, update, search, and delete student records.
 
-## Code scaffolding
+Angular is used for the frontend, Spring Boot provides REST APIs, and PostgreSQL stores student information.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## 2. Technologies Used
 
-```bash
-ng generate component component-name
-```
+### Frontend
+- Angular
+- TypeScript
+- HTML
+- CSS
+- Angular HttpClient
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### Backend
+- Java
+- Spring Boot
+- Spring Data JPA
+- Hibernate
+- Maven
 
-```bash
-ng generate --help
-```
+### Database
+- PostgreSQL
 
-## Building
+### Development Tools
+- Visual Studio Code
+- Postman
+- pgAdmin
+- Google Chrome
 
-To build the project run:
+## 3. Project Features
 
-```bash
-ng build
-```
+### Student Registration
+Users can register students by entering:
+- Full Name
+- Email
+- Course
+- Age
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+### View Students
+Displays all registered students.
 
-## Running unit tests
+### Update Student
+Allows users to modify existing student details.
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+### Delete Student
+Allows users to delete student records.
 
-```bash
-ng test
-```
+### Search Student
+Allows users to search students by:
+- Name
+- Email
+- Course
 
-## Running end-to-end tests
+### Dashboard
+Displays:
+- Total Students
+- Total Courses
+- Average Age
+- Students by Course
 
-For end-to-end (e2e) testing, run:
+### Form Validation
+Validates student details before registration.
 
-```bash
-ng e2e
-```
+## 4. Project Architecture
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Angular Frontend
+       |
+       v
+Spring Boot REST API
+       |
+       v
+Spring Data JPA
+       |
+       v
+PostgreSQL Database
 
-## Additional Resources
+## 5. Project Folder Structure
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+student-management-system/
+|
+|-- README.md
+|
+|-- student-management-ui/
+|   |
+|   |-- src/
+|       |
+|       |-- app/
+|           |
+|           |-- components/
+|           |   |-- dashboard/
+|           |   |-- student-form/
+|           |   |-- student-list/
+|           |   |-- student-management/
+|           |
+|           |-- models/
+|           |   |-- student.ts
+|           |
+|           |-- services/
+|           |   |-- student.ts
+|           |
+|           |-- app.config.ts
+|           |-- app.routes.ts
+|
+|-- student-management-backend/
+    |
+    |-- src/main/java/
+    |
+    |-- pom.xml
+
+## 6. REST API Endpoints
+
+Base URL:
+
+http://localhost:8081/api/students
+
+### Register Student
+
+Method: POST
+
+Endpoint:
+/api/students
+
+### View All Students
+
+Method: GET
+
+Endpoint:
+/api/students
+
+### View Student By ID
+
+Method: GET
+
+Endpoint:
+/api/students/{id}
+
+### Update Student
+
+Method: PUT
+
+Endpoint:
+/api/students/{id}
+
+### Delete Student
+
+Method: DELETE
+
+Endpoint:
+/api/students/{id}
+
+## 7. Sample Student JSON
+
+{
+  "fullName": "Vamshi",
+  "email": "vamshi@example.com",
+  "course": "Java",
+  "age": 22
+}
+
+## 8. Database Configuration
+
+Database Name:
+
+student_management
+
+Database Type:
+
+PostgreSQL
+
+Database Port:
+
+5432
+
+Backend Port:
+
+8081
+
+Frontend Port:
+
+4200
+
+Database credentials are configured separately and should not be included in the project documentation.
+
+## 9. How to Run the Project
+
+### Step 1: Start PostgreSQL
+
+Ensure the PostgreSQL database server is running.
+
+### Step 2: Start Spring Boot Backend
+
+Open the backend project folder:
+
+student-management-backend
+
+Configure the PostgreSQL password using the DB_PASSWORD environment variable.
+
+Run:
+
+mvn spring-boot:run
+
+Backend URL:
+
+http://localhost:8081
+
+### Step 3: Start Angular Frontend
+
+Open the frontend project folder:
+
+student-management-ui
+
+Run:
+
+npm install
+
+Then:
+
+npm start
+
+Frontend URL:
+
+http://localhost:4200
+
+### Step 4: Open Application
+
+Open the browser and navigate to:
+
+http://localhost:4200
+
+## 10. Testing
+
+The following operations were tested successfully:
+
+- Student Registration (POST)
+- View Students (GET)
+- Update Student (PUT)
+- Delete Student (DELETE)
+- Angular and Spring Boot Integration
+- PostgreSQL Database Connection
+- CORS Configuration
+
+## 11. Project Result
+
+The Student Management System successfully integrates Angular, Spring Boot, and PostgreSQL.
+
+Users can perform CRUD operations through the Angular interface.
+
+Student records are stored in PostgreSQL and accessed through Spring Boot REST APIs.
+
+## 12. Future Enhancements
+
+- User Login and Authentication
+- Role-Based Access Control
+- Pagination
+- Advanced Search
+- Export Student Records
+- Deployment to Cloud
+
+## 13. Conclusion
+
+This project demonstrates the development of a full-stack web application using Angular, Spring Boot, and PostgreSQL.
+
+It provides practical experience in REST API development, frontend-backend integration, database connectivity, and CRUD operations.
+
+## Project Status
+
+Assignment 3: Completed
+
+## Author
+
+Vamshi
