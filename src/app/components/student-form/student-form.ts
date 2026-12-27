@@ -10,6 +10,7 @@ import {
 import { FormsModule } from '@angular/forms';
 import { Student } from '../../models/student';
 import { StudentService } from '../../services/student';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-student-form',
@@ -40,6 +41,7 @@ export class StudentForm implements OnChanges {
   constructor(private studentService: StudentService) {}
 
   ngOnChanges(changes: SimpleChanges): void {
+
     if (changes['selectedStudent'] && this.selectedStudent) {
 
       this.editingId = this.selectedStudent.id;
@@ -56,46 +58,72 @@ export class StudentForm implements OnChanges {
     }
   }
 
+  // CREATE AND UPDATE STUDENT
   saveStudent(): void {
+
     this.successMessage = '';
     this.errorMessage = '';
 
     try {
+
+      // UPDATE STUDENT
       if (this.editingId !== null) {
 
-        const updated = this.studentService.updateStudent({
+        this.studentService.updateStudent({
           id: this.editingId,
           ...this.student
+        }).subscribe({
+
+          next: () => {
+
+            this.successMessage =
+              'Student updated successfully!';
+
+            console.log('Student updated successfully');
+
+            this.resetForm();
+
+            this.studentSaved.emit();
+          },
+
+          error: (error) => {
+
+            console.error('Update failed:', error);
+
+            this.errorMessage = this.getSaveError(error);
+          }
         });
-
-        if (!updated) {
-          throw new Error('Student not found.');
-        }
-
-        this.successMessage = 'Student updated successfully!';
 
       } else {
 
-        const newStudent =
-          this.studentService.addStudent({ ...this.student });
+        // REGISTER NEW STUDENT
+        this.studentService.addStudent({
+          ...this.student
+        }).subscribe({
 
-        console.log('Student registered:', newStudent);
+          next: (newStudent) => {
 
-        this.successMessage = 'Student registered successfully!';
+            console.log('Student registered:', newStudent);
+
+            this.successMessage =
+              'Student registered successfully!';
+
+            this.resetForm();
+
+            this.studentSaved.emit();
+          },
+
+          error: (error) => {
+
+            console.error('Registration failed:', error);
+
+            this.errorMessage = this.getSaveError(error);
+          }
+        });
       }
 
-      // Debug: verify student data is stored
-      console.log(
-        'Students currently in service:',
-        this.studentService.getStudents()
-      );
-
-      this.resetForm();
-
-      // Notify parent to refresh dashboard and student list
-      this.studentSaved.emit();
-
     } catch (error) {
+
       this.errorMessage =
         error instanceof Error
           ? error.message
@@ -103,7 +131,9 @@ export class StudentForm implements OnChanges {
     }
   }
 
+  // RESET FORM
   resetForm(): void {
+
     this.student = {
       fullName: '',
       email: '',
@@ -114,12 +144,42 @@ export class StudentForm implements OnChanges {
     this.editingId = null;
   }
 
+  // CANCEL EDIT
   cancelEdit(): void {
+
     this.resetForm();
 
     this.successMessage = '';
     this.errorMessage = '';
 
     this.editCancelled.emit();
+  }
+
+  private getSaveError(error: unknown): string {
+    if (error instanceof HttpErrorResponse) {
+      if (error.status === 0) {
+        return 'Unable to reach the server. Make sure the backend is running.';
+      }
+
+      const body = error.error;
+      if (typeof body === 'object' && body !== null) {
+        const message = (body as { message?: string }).message;
+        if (message) {
+          return message;
+        }
+
+        const firstFieldError = Object.values(body as Record<string, unknown>)
+          .find(value => typeof value === 'string');
+        if (typeof firstFieldError === 'string') {
+          return firstFieldError;
+        }
+      }
+
+      if (typeof body === 'string' && body.trim()) {
+        return body;
+      }
+    }
+
+    return 'Unable to save student.';
   }
 }

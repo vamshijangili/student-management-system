@@ -1,4 +1,4 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component } from '@angular/core';
 import { Student } from '../../models/student';
 import { StudentForm } from '../student-form/student-form';
 import { StudentList } from '../student-list/student-list';
@@ -11,7 +11,6 @@ import { StudentList } from '../student-list/student-list';
   styleUrl: './student-management.css'
 })
 export class StudentManagement {
-  @ViewChild(StudentList) studentList!: StudentList;
 
   selectedStudent: Student | null = null;
 
@@ -21,7 +20,6 @@ export class StudentManagement {
 
   onStudentSaved(): void {
     this.selectedStudent = null;
-    this.studentList.loadStudents();
   }
 
   onEditCancelled(): void {

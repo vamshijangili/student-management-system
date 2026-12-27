@@ -6,21 +6,25 @@
     Overview of registered students and courses
   </p>
 
+  @if (loadError()) {
+    <p class="empty-message" role="alert">{{ loadError() }}</p>
+  }
+
   <div class="stats-grid">
 
     <div class="stat-card">
       <h3>Total Students</h3>
-      <p class="stat-number">{{ totalStudents }}</p>
+      <p class="stat-number">{{ totalStudents() }}</p>
     </div>
 
     <div class="stat-card">
       <h3>Total Courses</h3>
-      <p class="stat-number">{{ totalCourses }}</p>
+      <p class="stat-number">{{ totalCourses() }}</p>
     </div>
 
     <div class="stat-card">
       <h3>Average Age</h3>
-      <p class="stat-number">{{ averageAge }}</p>
+      <p class="stat-number">{{ averageAge() }}</p>
     </div>
 
   </div>
@@ -29,20 +33,18 @@
 
     <h3>Students by Course</h3>
 
-    @if (courseSummary.length > 0) {
+    @if (courseSummary().length > 0) {
 
       <div class="course-list">
 
-        @for (item of courseSummary; track item.course) {
+        @for (item of courseSummary(); track item.course) {
 
           <div class="course-item">
-
             <span>{{ item.course }}</span>
 
             <span class="course-count">
               {{ item.count }} Students
             </span>
-
           </div>
 
         }

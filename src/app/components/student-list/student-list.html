@@ -2,6 +2,7 @@
 
   <h2>Student Management</h2>
 
+  <!-- Search -->
   <div class="search-box">
     <input
       type="text"
@@ -11,7 +12,13 @@
     />
   </div>
 
-  @if (students.length > 0) {
+  @if (loadError()) {
+    <p class="empty-message" role="alert">{{ loadError() }}</p>
+  }
+
+  <!-- Student Table -->
+  @if (students().length > 0) {
+
     <table>
       <thead>
         <tr>
@@ -25,13 +32,16 @@
       </thead>
 
       <tbody>
-        @for (student of students; track student.id) {
+
+        @for (student of students(); track student.id) {
+
           <tr>
             <td>{{ student.id }}</td>
             <td>{{ student.fullName }}</td>
             <td>{{ student.email }}</td>
             <td>{{ student.course }}</td>
             <td>{{ student.age }}</td>
+
             <td>
               <button
                 type="button"
@@ -46,13 +56,18 @@
               </button>
             </td>
           </tr>
+
         }
+
       </tbody>
     </table>
+
   } @else {
+
     <p class="empty-message">
       No students found.
     </p>
+
   }
 
 </div>

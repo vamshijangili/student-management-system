@@ -1,6 +1,8 @@
 import {
   Component,
-  OnInit,
+  computed,
+  inject,
+  signal,
   EventEmitter,
   Output
 } from '@angular/core';
@@ -16,69 +18,44 @@ import { StudentService } from '../../services/student';
   templateUrl: './student-list.html',
   styleUrl: './student-list.css'
 })
-export class StudentList implements OnInit {
+export class StudentList {
 
-  // Student records
-  students: Student[] = [];
+  private readonly studentService = inject(StudentService);
+  readonly loadError = this.studentService.loadError;
 
-  // Search input
+  private readonly searchQuery = signal('');
+
   searchText = '';
 
-  // Notify parent when Edit is clicked
-  @Output() studentSelected = new EventEmitter<Student>();
+  readonly students = computed(() =>
+    this.studentService.searchStudents(this.searchQuery())
+  );
 
-  // Notify parent when a student is deleted
+  @Output() studentSelected = new EventEmitter<Student>();
   @Output() studentDeleted = new EventEmitter<void>();
 
-  constructor(private studentService: StudentService) {}
-
-  // Load students when component initializes
-  ngOnInit(): void {
-    this.loadStudents();
-  }
-
-  // Load students while preserving the search filter
-  loadStudents(): void {
-    this.students = this.studentService.searchStudents(this.searchText);
-  }
-
-  // Search students by name, email, or course
   searchStudents(): void {
-    this.loadStudents();
+    this.searchQuery.set(this.searchText);
   }
 
-  // Send selected student to parent for editing
   editStudent(student: Student): void {
     this.studentSelected.emit({ ...student });
   }
 
-  // Delete a student after confirmation
   deleteStudent(id: number): void {
-
-    const confirmed = confirm(
-      'Are you sure you want to delete this student?'
-    );
-
-    if (!confirmed) {
+    if (!confirm('Are you sure you want to delete this student?')) {
       return;
     }
 
-    const deleted = this.studentService.deleteStudent(id);
-
-    if (deleted) {
-
-      // Refresh student list
-      this.loadStudents();
-
-      // Notify parent to refresh dashboard
-      this.studentDeleted.emit();
-
-      alert('Student deleted successfully!');
-
-    } else {
-
-      alert('Student not found. Unable to delete.');
-
-    }
+    this.studentService.deleteStudent(id).subscribe({
+      next: () => {
+        this.studentDeleted.emit();
+        alert('Student deleted successfully!');
+      },
+      error: (error) => {
+        console.error('Delete failed:', error);
+        alert('Unable to delete student.');
+      }
+    });
   }
 }
